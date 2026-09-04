@@ -1,5 +1,23 @@
 # Pipaper
 
+## Table of Contents
+
+* [What is Pipaper?](#what-is-pipaper)
+* [Requirements](#requirements)
+* [Assembly](#assembly)
+* [Installation](#installation)
+  * [Clone the repository](#clone-the-repository)
+  * [Install dependencies](#install-dependencies)
+  * [Configuration](#configuration)
+  * [Run the application](#run-the-application)
+  * [Run the application on boot](#run-the-application-on-boot)
+* [References](#references)
+  * [Raspberry Pi Zero 2 WH](#raspberry-pi-zero-2-wh)
+  * [Waveshare e-Paper Display](#waveshare-e-paper-display)
+  * [WeatherAPI](#weatherapi)
+  * [Noto Color Emoji](#noto-color-emoji)
+  * [Bricklink Studio](#bricklink-studio)
+
 ## What is Pipaper?
 
 ![Pipaper](./screen+lego.jpg)
@@ -8,14 +26,27 @@ Pipaper is a custom made Raspberry Pi based e-paper display that shows the
 current time and weather condition (icon). The weather data is fetched 
 from [WeatherAPI](https://www.weatherapi.com/).
 
-## Hardware
+## Requirements
 
 * Raspberry Pi Zero 2 WH + 64GB microSD card
 * Raspbian OS (Bookworm) 64-bits with SPI enabled
 * Waveshare 2.13inch e-Paper HAT (V4) 255x122 pixels
-* Python 3.10.12
-  
-## Software
+* Python 3.10.12.
+* LEGO™ Parts.
+
+## Assembly
+
+* [pipaper.io](docs/pipaper.io) — BrickLink Studio 3D design file (download)
+* [pipaper.pdf](docs/pipaper.pdf) — Assembly manual (step-by-step instructions)
+
+Assembly process animation:
+
+![Assembly animation](docs/pipaper.gif)
+
+Final result (rendered):
+
+![Final result](docs/pipaper.png)
+
 
 ## Installation
 
@@ -67,6 +98,8 @@ journalctl -u pipaper  # Check the service logs
 # sudo systemctl start pipaper
 ```
 
+## References
+
 ### Raspberry Pi Zero 2 WH
 
 * https://www.raspberrypi.com/documentation/
@@ -85,3 +118,7 @@ journalctl -u pipaper  # Check the service logs
 ### Noto Color Emoji
 
 * https://fonts.google.com/noto/specimen/Noto+Color+Emoji
+
+### Bricklink Studio
+
+* https://www.bricklink.com/
