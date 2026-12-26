@@ -19,7 +19,13 @@ def get_weather_condition_code(API_KEY, LAT, LON) -> int:
     querystring = f"key={API_KEY}&q={LAT},{LON}"
     url = f"https://api.weatherapi.com/v1/current.json?{querystring}"
 
-    response = requests.get(url)
+    try:
+        response = requests.get(url)
+    except requests.RequestException as e:
+        # The error text includes the URL, so mask the key. "from None" keeps
+        # the original error (with the key) out of the logged traceback.
+        message = str(e).replace(str(API_KEY), "***")
+        raise RuntimeError(f"Weather request failed: {message}") from None
     data = response.json()
     weather_condition_code = data['current']['condition']['code']
 
