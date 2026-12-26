@@ -17,7 +17,7 @@ def get_day_or_night() -> str:
 
 def get_weather_condition_code(API_KEY, LAT, LON) -> int:
     querystring = f"key={API_KEY}&q={LAT},{LON}"
-    url = f"http://api.weatherapi.com/v1/current.json?{querystring}"
+    url = f"https://api.weatherapi.com/v1/current.json?{querystring}"
 
     response = requests.get(url)
     data = response.json()
