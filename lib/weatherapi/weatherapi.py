@@ -4,6 +4,8 @@ import datetime
 import requests
 import random
 
+REQUEST_TIMEOUT = 10  # seconds, so a stalled request cannot freeze the clock
+
 
 def get_day_or_night() -> str:
     current_time = datetime.datetime.now().time()
@@ -20,7 +22,7 @@ def get_weather_condition_code(API_KEY, LAT, LON) -> int:
     url = f"https://api.weatherapi.com/v1/current.json?{querystring}"
 
     try:
-        response = requests.get(url)
+        response = requests.get(url, timeout=REQUEST_TIMEOUT)
     except requests.RequestException as e:
         # The error text includes the URL, so mask the key. "from None" keeps
         # the original error (with the key) out of the logged traceback.

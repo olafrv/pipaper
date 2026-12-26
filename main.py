@@ -58,6 +58,7 @@ def main():
         epd.Clear(0xFF)
 
         seconds_since_last_refresh = 0
+        weather_emoji = "❓"  # Shown until the first successful weather check
 
         while True:
 
